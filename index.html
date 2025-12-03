@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Peekaboo - Feed Boo!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="app-container">
+
+        <!-- Roulette Page -->
+        <div class="page roulette-page" id="roulettePage">
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <span class="time">14:54</span>
+                <div class="status-icons">
+                    <span>📶</span>
+                    <span>📡</span>
+                    <span>🔋71</span>
+                </div>
+            </div>
+
+            <!-- Status Message -->
+            <div class="status-message" id="statusMessage">
+                <span class="emoji">❤️</span>
+                <span id="statusText">Boo is hungry!</span>
+                <span class="emoji">❤️</span>
+            </div>
+
+            <!-- Camera/AR View Area -->
+            <div class="camera-view" id="cameraView">
+                <div class="confetti-container" id="confettiContainer"></div>
+
+                <!-- Roulette Display Area -->
+                <div class="roulette-display" id="rouletteDisplay">
+                    <div class="upload-prompt" id="uploadPrompt">
+                        <p>📸 Upload 20 photos to start!</p>
+                        <input type="file" id="photoUpload" accept="image/*" multiple style="display: none;">
+                        <button class="upload-btn" onclick="document.getElementById('photoUpload').click()">
+                            Choose Photos
+                        </button>
+                    </div>
+
+                    <div class="roulette-container" id="rouletteContainer" style="display: none;">
+                        <img id="rouletteImage" src="" alt="Roulette Photo">
+                    </div>
+                </div>
+
+                <!-- Boo Character -->
+                <div class="boo-character" id="booCharacter">
+                    <div class="boo-body">
+                        <div class="boo-eyes">
+                            <div class="eye left">
+                                <div class="pupil"></div>
+                            </div>
+                            <div class="eye right">
+                                <div class="pupil"></div>
+                            </div>
+                        </div>
+                        <div class="boo-mouth"></div>
+                        <div class="boo-arms">
+                            <div class="arm left"></div>
+                            <div class="arm right"></div>
+                        </div>
+                        <div class="boo-legs">
+                            <div class="leg left"></div>
+                            <div class="leg right"></div>
+                        </div>
+                    </div>
+
+                    <!-- Hunger Bar -->
+                    <div class="hunger-bar-container">
+                        <div class="hunger-count">34</div>
+                        <div class="hunger-bar">
+                            <div class="hunger-fill" id="hungerFill" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="controls">
+                <button class="control-btn" id="profileBtn">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <circle cx="12" cy="8" r="4" fill="white"/>
+                        <path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="white" stroke-width="2" fill="none"/>
+                    </svg>
+                </button>
+
+                <button class="camera-btn" id="rouletteBtn">
+                    <div class="camera-btn-inner"></div>
+                </button>
+
+                <button class="control-btn" id="chatBtn">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" fill="white"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Friends Selector -->
+            <div class="friends-selector">
+                <button class="friends-btn">
+                    Friends <span class="dropdown-arrow">∨</span>
+                </button>
+            </div>
+
+            <!-- Photo Selection Modal -->
+            <div class="photo-selection-modal" id="photoSelectionModal" style="display: none;">
+                <div class="modal-content">
+                    <h2>Select the winning photo</h2>
+                    <p>Choose which photo Boo will eat!</p>
+                    <div class="photo-grid" id="photoGrid"></div>
+                    <button class="start-roulette-btn" id="startRouletteBtn">Start Roulette!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feed Page -->
+        <div class="page feed-page" id="feedPage">
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <span class="time">14:54</span>
+                <div class="status-icons">
+                    <span>📶</span>
+                    <span>📡</span>
+                    <span>🔋70</span>
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <button class="back-btn" id="backBtn">
+                <span>∧</span>
+            </button>
+
+            <!-- Feed Container -->
+            <div class="feed-container" id="feedContainer">
+                <!-- Feed posts will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
